@@ -14,29 +14,29 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
               with:
                   ref: ${{ github.head_ref }}
 
             - name: Merge Conflict finder
-              uses: olivernybroe/action-conflict-finder@v1.1
+              uses: olivernybroe/action-conflict-finder@v4.1
 
     # analyse:
     #     runs-on: ubuntu-latest
 
     #     steps:
     #         - name: Checkout code
-    #           uses: actions/checkout@v4
+    #           uses: actions/checkout@v7
 
     #         - name: Setup PHP
     #           uses: shivammathur/setup-php@v2
     #           with:
-    #               php-version: "8.4"
+    #               php-version: "8.5"
     #               extensions: mbstring, dom, fileinfo, intl, gd, imagick, bcmath, soap, zip, sqlite, pcov
     #               coverage: pcov
 
     #         - name: Cache dependencies
-    #           uses: actions/cache@v4
+    #           uses: actions/cache@v6
     #           with:
     #               path: ~/.composer/cache/files
     #               key: dependencies-composer-${{ hashFiles('composer.json') }}
@@ -57,7 +57,7 @@ jobs:
         runs-on: ubuntu-latest
 
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
               with:
                   ref: ${{ github.head_ref }}
                   token: ${{ secrets.GH_TOKEN }}
@@ -65,7 +65,7 @@ jobs:
             - name: Setup PHP
               uses: shivammathur/setup-php@v2
               with:
-                  php-version: "8.4"
+                  php-version: "8.3"
                   extensions: mbstring, dom, fileinfo, intl, gd, imagick, bcmath, soap, zip, sqlite, pcov
                   coverage: pcov
 
@@ -74,10 +74,8 @@ jobs:
 
             - name: Run php-cs-fixer
               run: composer format
-              env:
-                PHP_CS_FIXER_IGNORE_ENV: true # TODO: Remove this line when php-cs-fixer is updated
 
-            - uses: stefanzweifel/git-auto-commit-action@v4
+            - uses: stefanzweifel/git-auto-commit-action@v7
               with:
                   commit_message: "style: resolve style guide violations"
                   branch: ${{ github.head_ref }}
@@ -87,24 +85,31 @@ jobs:
 
         runs-on: ubuntu-latest
 
+        strategy:
+            fail-fast: false
+            matrix:
+                php: ["8.3", "8.4", "8.5"]
+
+        name: PHP ${{ matrix.php }}
+
         steps:
             - name: Checkout code
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
               with:
                   ref: ${{ github.head_ref }}
 
             - name: Setup PHP
               uses: shivammathur/setup-php@v2
               with:
-                  php-version: "8.4"
+                  php-version: ${{ matrix.php }}
                   extensions: mbstring, dom, fileinfo, intl, gd, imagick, bcmath, soap, zip, sqlite, pcov
                   coverage: pcov
 
             - name: Cache dependencies
-              uses: actions/cache@v4
+              uses: actions/cache@v6
               with:
                   path: ~/.composer/cache/files
-                  key: dependencies-composer-${{ hashFiles('composer.json') }}
+                  key: dependencies-php-${{ matrix.php }}-composer-${{ hashFiles('composer.json') }}
 
             - name: Install Composer dependencies
               run: composer install --no-ansi --no-interaction --no-suggest --no-progress --prefer-dist --optimize-autoloader
