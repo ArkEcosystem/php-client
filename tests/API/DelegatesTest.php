@@ -13,17 +13,20 @@ declare(strict_types=1);
 
 namespace ArkEcosystem\Tests\Client\API;
 
+use ArkEcosystem\Client\API\Delegates;
 use ArkEcosystem\Tests\Client\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * This is the delegates resource test class.
  *
  * @author Brian Faust <brian@ark.io>
- * @covers \ArkEcosystem\Client\API\Delegates
  */
+#[CoversClass(Delegates::class)]
 class DelegatesTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function all_calls_correct_url()
     {
         $this->assertResponse('GET', 'delegates', function ($connection) {
@@ -31,7 +34,7 @@ class DelegatesTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function show_calls_correct_url()
     {
         $this->assertResponse('GET', 'delegates/dummy', function ($connection) {
@@ -39,7 +42,7 @@ class DelegatesTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function blocks_calls_correct_url()
     {
         $this->assertResponse('GET', 'delegates/dummy/blocks', function ($connection) {
@@ -47,7 +50,7 @@ class DelegatesTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function voters_calls_correct_url()
     {
         $this->assertResponse('GET', 'delegates/dummy/voters', function ($connection) {

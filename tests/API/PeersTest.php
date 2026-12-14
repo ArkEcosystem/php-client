@@ -13,17 +13,20 @@ declare(strict_types=1);
 
 namespace ArkEcosystem\Tests\Client\API;
 
+use ArkEcosystem\Client\API\Peers;
 use ArkEcosystem\Tests\Client\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * This is the peers resource test class.
  *
  * @author Brian Faust <brian@ark.io>
- * @covers \ArkEcosystem\Client\API\Peers
  */
+#[CoversClass(Peers::class)]
 class PeersTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function all_calls_correct_url()
     {
         $this->assertResponse('GET', 'peers', function ($connection) {
@@ -31,7 +34,7 @@ class PeersTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function show_calls_correct_url()
     {
         $this->assertResponse('GET', 'peers/dummy', function ($connection) {

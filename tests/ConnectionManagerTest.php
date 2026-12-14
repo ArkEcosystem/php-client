@@ -15,16 +15,18 @@ namespace ArkEcosystem\Tests\Client;
 
 use ArkEcosystem\Client\Connection;
 use ArkEcosystem\Client\ConnectionManager;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * This is the connection manager test class.
  *
  * @author Brian Faust <brian@ark.io>
- * @covers \ArkEcosystem\Client\ConnectionManager
  */
+#[CoversClass(ConnectionManager::class)]
 class ConnectionManagerTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function it_should_create_a_connection()
     {
         $manager = new ConnectionManager();
@@ -33,7 +35,7 @@ class ConnectionManagerTest extends TestCase
         $this->assertArrayHasKey('dummy-connection', $manager->getConnections());
     }
 
-    /** @test */
+    #[Test]
     public function it_should_throw_if_a_connection_already_exists()
     {
         $manager = new ConnectionManager();
@@ -44,7 +46,7 @@ class ConnectionManagerTest extends TestCase
         $manager->connect($this->setUpConfig(), 'dummy-connection');
     }
 
-    /** @test */
+    #[Test]
     public function it_should_remove_a_connection()
     {
         $manager = new ConnectionManager();
@@ -57,7 +59,7 @@ class ConnectionManagerTest extends TestCase
         $this->assertArrayNotHasKey('dummy-connection', $manager->getConnections());
     }
 
-    /** @test */
+    #[Test]
     public function it_should_return_a_connection()
     {
         $manager = new ConnectionManager();
@@ -66,7 +68,7 @@ class ConnectionManagerTest extends TestCase
         $this->assertInstanceOf(Connection::class, $manager->connection('dummy-connection'));
     }
 
-    /** @test */
+    #[Test]
     public function it_should_throw_if_a_connection_does_not_exists()
     {
         $manager = new ConnectionManager();
@@ -76,7 +78,7 @@ class ConnectionManagerTest extends TestCase
         $manager->connection('dummy-connection');
     }
 
-    /** @test */
+    #[Test]
     public function it_should_return_the_default_connection()
     {
         $manager = new ConnectionManager();
@@ -84,7 +86,7 @@ class ConnectionManagerTest extends TestCase
         $this->assertSame($manager->getDefaultConnection('main'), 'main');
     }
 
-    /** @test */
+    #[Test]
     public function it_should_set_the_default_connection()
     {
         $manager = new ConnectionManager();
@@ -93,7 +95,7 @@ class ConnectionManagerTest extends TestCase
         $this->assertSame($manager->getDefaultConnection(), 'dummy-connection');
     }
 
-    /** @test */
+    #[Test]
     public function it_should_return_all_connections()
     {
         $manager = new ConnectionManager();

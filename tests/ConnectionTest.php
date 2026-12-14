@@ -16,16 +16,22 @@ namespace ArkEcosystem\Tests\Client;
 use ArkEcosystem\Client\API\AbstractAPI;
 use ArkEcosystem\Client\Connection;
 use ArkEcosystem\Client\ConnectionManager;
+use GuzzleHttp\Client;
+use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Psr7\Response;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * This is the connection manager test class.
  *
  * @author Brian Faust <brian@ark.io>
- * @covers \ArkEcosystem\Client\Connection
  */
+#[CoversClass(Connection::class)]
 class ConnectionTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function it_should_return_an_api()
     {
         $connection = $this->getConnection();
@@ -33,7 +39,7 @@ class ConnectionTest extends TestCase
         $this->assertInstanceOf(AbstractAPI::class, $connection->api('blocks'));
     }
 
-    /** @test */
+    #[Test]
     public function should_call_on_api_if_exists()
     {
         $connection = $this->getConnection();
@@ -43,7 +49,7 @@ class ConnectionTest extends TestCase
         $this->assertInstanceOf(AbstractAPI::class, $actual);
     }
 
-    /** @test */
+    #[Test]
     public function should_call_and_throw_if_not_exists()
     {
         $connection = $this->getConnection();
@@ -53,7 +59,7 @@ class ConnectionTest extends TestCase
         $connection->dummy();
     }
 
-    /** @test */
+    #[Test]
     public function should_get_an_api()
     {
         $connection = $this->getConnection();
@@ -61,6 +67,20 @@ class ConnectionTest extends TestCase
         $actual = $connection->api('blocks');
 
         $this->assertInstanceOf(AbstractAPI::class, $actual);
+    }
+
+    #[Test]
+    public function it_should_use_the_given_handler()
+    {
+        $mockHandler = new MockHandler([new Response(200)]);
+
+        $connection = new Connection(['host' => $this->host], HandlerStack::create($mockHandler));
+
+        $this->assertInstanceOf(Client::class, $connection->getHttpClient());
+
+        $connection->getHttpClient()->get('blocks');
+
+        $this->assertCount(0, $mockHandler);
     }
 
     /**
