@@ -109,7 +109,7 @@ jobs:
               uses: actions/cache@v6
               with:
                   path: ~/.composer/cache/files
-                  key: dependencies-php-${{ matrix.php }}-composer-${{ hashFiles('composer.json') }}
+                  key: dependencies-php-${{ matrix.php }}-composer-${{ hashFiles('composer.lock') }}
 
             - name: Install Composer dependencies
               run: composer install --no-ansi --no-interaction --no-suggest --no-progress --prefer-dist --optimize-autoloader
