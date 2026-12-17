@@ -17,14 +17,14 @@
         }
     ],
     "require": {
-        "php": "^8.2",
-        "guzzlehttp/guzzle": "^7.8",
-        "illuminate/support": "^13.5"
+        "php": "^8.3",
+        "guzzlehttp/guzzle": "^7.10|^8.0",
+        "illuminate/support": "^12.0|^13.0"
     },
     "require-dev": {
-        "friendsofphp/php-cs-fixer": "^3.58",
-        "pestphp/pest": "^2.34",
-        "phpunit/phpunit": "^10.5"
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "pestphp/pest": "^4.0",
+        "phpunit/phpunit": "^12.5"
     },
     "suggest": {
         "ext-mbstring": "If ext-mbstring is not available you MUST install symfony/polyfill-mbstring"
