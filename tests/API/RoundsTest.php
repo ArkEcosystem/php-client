@@ -13,17 +13,20 @@ declare(strict_types=1);
 
 namespace ArkEcosystem\Tests\Client\API;
 
+use ArkEcosystem\Client\API\Rounds;
 use ArkEcosystem\Tests\Client\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * This is the rounds resource test class.
  *
  * @author Brian Faust <brian@ark.io>
- * @covers \ArkEcosystem\Client\API\Rounds
  */
+#[CoversClass(Rounds::class)]
 class RoundsTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function delegates_calls_correct_url()
     {
         $this->assertResponse('GET', 'rounds/12345/delegates', function ($connection) {

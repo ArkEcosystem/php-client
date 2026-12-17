@@ -13,17 +13,20 @@ declare(strict_types=1);
 
 namespace ArkEcosystem\Tests\Client\API;
 
+use ArkEcosystem\Client\API\Wallets;
 use ArkEcosystem\Tests\Client\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * This is the wallets resource test class.
  *
  * @author Brian Faust <brian@ark.io>
- * @covers \ArkEcosystem\Client\API\Wallets
  */
+#[CoversClass(Wallets::class)]
 class WalletsTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function all_calls_correct_url()
     {
         $this->assertResponse('GET', 'wallets', function ($connection) {
@@ -31,7 +34,7 @@ class WalletsTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function top_calls_correct_url()
     {
         $this->assertResponse('GET', 'wallets/top', function ($connection) {
@@ -39,7 +42,7 @@ class WalletsTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function show_calls_correct_url()
     {
         $this->assertResponse('GET', 'wallets/dummy', function ($connection) {
@@ -47,7 +50,7 @@ class WalletsTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function locks_calls_correct_url()
     {
         $this->assertResponse('GET', 'wallets/dummy/locks', function ($connection) {
@@ -55,7 +58,7 @@ class WalletsTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function transactions_calls_correct_url()
     {
         $this->assertResponse('GET', 'wallets/dummy/transactions', function ($connection) {
@@ -63,7 +66,7 @@ class WalletsTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function sent_transactions_calls_correct_url()
     {
         $this->assertResponse('GET', 'wallets/dummy/transactions/sent', function ($connection) {
@@ -71,7 +74,7 @@ class WalletsTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function received_transactions_calls_correct_url()
     {
         $this->assertResponse('GET', 'wallets/dummy/transactions/received', function ($connection) {
@@ -79,7 +82,7 @@ class WalletsTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function votes_calls_correct_url()
     {
         $this->assertResponse('GET', 'wallets/dummy/votes', function ($connection) {
@@ -92,6 +95,6 @@ class WalletsTest extends TestCase
      */
     protected function getApiClass()
     {
-        return \ArkEcosystem\Client\API\Wallets::class;
+        return Wallets::class;
     }
 }
