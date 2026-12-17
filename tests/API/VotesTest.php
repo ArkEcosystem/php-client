@@ -13,17 +13,20 @@ declare(strict_types=1);
 
 namespace ArkEcosystem\Tests\Client\API;
 
+use ArkEcosystem\Client\API\Votes;
 use ArkEcosystem\Tests\Client\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * This is the votes resource test class.
  *
  * @author Brian Faust <brian@ark.io>
- * @covers \ArkEcosystem\Client\API\Votes
  */
+#[CoversClass(Votes::class)]
 class VotesTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function all_calls_correct_url()
     {
         $this->assertResponse('GET', 'votes', function ($connection) {
@@ -31,7 +34,7 @@ class VotesTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function show_calls_correct_url()
     {
         $this->assertResponse('GET', 'votes/dummy', function ($connection) {
@@ -44,6 +47,6 @@ class VotesTest extends TestCase
      */
     protected function getApiClass()
     {
-        return \ArkEcosystem\Client\API\Votes::class;
+        return Votes::class;
     }
 }

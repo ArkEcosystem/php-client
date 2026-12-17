@@ -13,17 +13,20 @@ declare(strict_types=1);
 
 namespace ArkEcosystem\Tests\Client\API;
 
+use ArkEcosystem\Client\API\Transactions;
 use ArkEcosystem\Tests\Client\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * This is the transactions resource test class.
  *
  * @author Brian Faust <brian@ark.io>
- * @covers \ArkEcosystem\Client\API\Transactions
  */
+#[CoversClass(Transactions::class)]
 class TransactionsTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function all_calls_correct_url()
     {
         $this->assertResponse('GET', 'transactions', function ($connection) {
@@ -31,7 +34,7 @@ class TransactionsTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function create_calls_correct_url()
     {
         $this->assertResponse('POST', 'transactions', function ($connection) {
@@ -39,7 +42,7 @@ class TransactionsTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function show_calls_correct_url()
     {
         $this->assertResponse('GET', 'transactions/dummy', function ($connection) {
@@ -47,7 +50,7 @@ class TransactionsTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function all_unconfirmed_calls_correct_url()
     {
         $this->assertResponse('GET', 'transactions/unconfirmed', function ($connection) {
@@ -55,7 +58,7 @@ class TransactionsTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function show_unconfirmed_calls_correct_url()
     {
         $this->assertResponse('GET', 'transactions/unconfirmed/dummy', function ($connection) {
@@ -63,7 +66,7 @@ class TransactionsTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function types_calls_correct_url()
     {
         $this->assertResponse('GET', 'transactions/types', function ($connection) {
@@ -71,7 +74,7 @@ class TransactionsTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function fees_calls_correct_url()
     {
         $this->assertResponse('GET', 'transactions/fees', function ($connection) {
