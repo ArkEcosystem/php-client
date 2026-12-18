@@ -13,17 +13,20 @@ declare(strict_types=1);
 
 namespace ArkEcosystem\Tests\Client\API;
 
+use ArkEcosystem\Client\API\Node;
 use ArkEcosystem\Tests\Client\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * This is the node resource test class.
  *
  * @author Brian Faust <brian@ark.io>
- * @covers \ArkEcosystem\Client\API\Node
  */
+#[CoversClass(Node::class)]
 class NodeTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function status_calls_correct_url()
     {
         $this->assertResponse('GET', 'node/status', function ($connection) {
@@ -31,7 +34,7 @@ class NodeTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function syncing_calls_correct_url()
     {
         $this->assertResponse('GET', 'node/syncing', function ($connection) {
@@ -39,7 +42,7 @@ class NodeTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function configuration_calls_correct_url()
     {
         $this->assertResponse('GET', 'node/configuration', function ($connection) {
@@ -47,7 +50,7 @@ class NodeTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function crypto_calls_correct_url()
     {
         $this->assertResponse('GET', 'node/configuration/crypto', function ($connection) {
@@ -55,7 +58,7 @@ class NodeTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function fees_calls_correct_url()
     {
         $this->assertResponse('GET', 'node/fees', function ($connection) {

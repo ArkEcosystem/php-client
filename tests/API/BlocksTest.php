@@ -13,17 +13,20 @@ declare(strict_types=1);
 
 namespace ArkEcosystem\Tests\Client\API;
 
+use ArkEcosystem\Client\API\Blocks;
 use ArkEcosystem\Tests\Client\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * This is the blocks resource test class.
  *
  * @author Brian Faust <brian@ark.io>
- * @covers \ArkEcosystem\Client\API\Blocks
  */
+#[CoversClass(Blocks::class)]
 class BlocksTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function all_calls_correct_url()
     {
         $this->assertResponse('GET', 'blocks', function ($connection) {
@@ -31,7 +34,7 @@ class BlocksTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function show_calls_correct_url()
     {
         $this->assertResponse('GET', 'blocks/dummy', function ($connection) {
@@ -39,7 +42,7 @@ class BlocksTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function first_calls_correct_url()
     {
         $this->assertResponse('GET', 'blocks/first', function ($connection) {
@@ -47,7 +50,7 @@ class BlocksTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function last_calls_correct_url()
     {
         $this->assertResponse('GET', 'blocks/last', function ($connection) {
@@ -55,7 +58,7 @@ class BlocksTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function transactions_calls_correct_url()
     {
         $this->assertResponse('GET', 'blocks/dummy/transactions', function ($connection) {

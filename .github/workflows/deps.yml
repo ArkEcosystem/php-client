@@ -1,0 +1,55 @@
+name: Dependencies
+
+on:
+    schedule:
+        - cron: "0 0 1 * *"
+    workflow_dispatch:
+
+jobs:
+    php:
+        runs-on: ubuntu-latest
+
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - branch: develop
+                      prefix: chore
+                    - branch: feat/mainsail
+                      prefix: chore(mainsail)
+
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  ref: ${{ matrix.branch }}
+                  token: ${{ secrets.GH_TOKEN }}
+
+            # Use the lowest supported version so the lock file installs on every supported version
+            - name: Setup PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: "8.3"
+                  coverage: none
+
+            - name: Update dependencies
+              run: composer update --no-interaction --no-progress --prefer-dist --no-scripts
+
+            # Runtime minimums are left alone, so raising them for users stays a deliberate change
+            - name: Bump dev dependency minimums
+              run: composer bump --dev-only --no-interaction
+
+            - name: Create Pull Request
+              uses: peter-evans/create-pull-request@v8
+              with:
+                  token: ${{ secrets.GH_TOKEN }}
+                  base: ${{ matrix.branch }}
+                  add-paths: |
+                      composer.json
+                      composer.lock
+                  commit-message: "${{ matrix.prefix }}: update dependencies"
+                  committer: GitHub <noreply@github.com>
+                  author: ${{ github.actor }} <${{ github.actor }}@users.noreply.github.com>
+                  branch: chore/${{ matrix.branch }}/update-dependencies
+                  delete-branch: true
+                  title: "${{ matrix.prefix }}: update dependencies"
+                  draft: false
