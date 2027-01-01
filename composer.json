@@ -22,9 +22,9 @@
         "illuminate/support": "^12.0|^13.0"
     },
     "require-dev": {
-        "friendsofphp/php-cs-fixer": "^3.95",
-        "pestphp/pest": "^4.0",
-        "phpunit/phpunit": "^12.5"
+        "friendsofphp/php-cs-fixer": "^3.95.33",
+        "pestphp/pest": "^4.7.8",
+        "phpunit/phpunit": "^12.5.33"
     },
     "suggest": {
         "ext-mbstring": "If ext-mbstring is not available you MUST install symfony/polyfill-mbstring"
